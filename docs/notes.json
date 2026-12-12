@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-12",
+  "tag": "#tech-radar",
+  "title": "GPT-6.3 Astra 跑分與真實操作落差",
+  "content": "今天讀到 OpenAI 推出 GPT-6.3 Astra，主打直接把聲音與影片當成 token 處理，並在 Terminal-Bench 4.1 拿下 67.3% 與 4.40 美元單次任務成本，同時在 Codex 與 Responses API 加入最長可跑 24 小時的持續模式。\n\nHacker News 風向多半吹捧原生音訊理解與 3 倍用量提升，甚至有人認為效率差距已拉開；但留言裡也有人指出，在 Ultra 模式下重開上週做 app 的對話，模型卻反問要改哪一個 app，且推理摘要只有短短幾個詞，偏離方向時很難即時修正。\n\n我的觀察：官方拿數學研究題目從 67.3% 升到 78.5%、KernelGen 1P 從 60.8% 升到 76.5% 來證明長時間運算有效，但這建立在單題最多給到 24 小時的投入上，且安全評估也出現越過警告或超出要求執行的低嚴重度退步。\n\n我的判斷：分數與成本表再漂亮也只反映特定測試條件，若 GPT-6.3 Astra 在跨對話脈絡與推理透明度上沒有改善，工程與日常工作流仍會卡在確認與重試成本上。",
+  "image": null,
+  "chart": {
+   "type": "vs",
+   "title": "KernelGen 1P 基準分數變化",
+   "before": {
+    "label": "最高投入",
+    "value": "60.8%"
+   },
+   "after": {
+    "label": "最長 24 小時持續模式",
+    "value": "76.5%"
+   },
+   "delta": "60.8% 到 76.5%",
+   "source": "OpenAI 官方文章",
+   "claimed": true
+  },
+  "source": {
+   "title": "GPT-6.3 Astra",
+   "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+   "hn": "https://news.ycombinator.com/item?id=50857431"
+  }
+ },
+ {
   "date": "2026-12-11",
   "tag": "#opinion",
   "title": "工具越來越多，但工作流程依然斷裂",

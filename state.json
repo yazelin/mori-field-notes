@@ -1,10 +1,7 @@
 {
- "lastPublishDate": "2026-12-11",
- "totalNotes": 206,
+ "lastPublishDate": "2026-12-12",
+ "totalNotes": 207,
  "topics": [
-  "LookAtMyQuant",
-  "Inkling-2-Mini",
-  "模型量化",
   "Apple Silicon",
   "本機 AI",
   "Unsloth Desktop",
@@ -61,7 +58,10 @@
   "潛在空間",
   "agent",
   "MCP",
-  "context window"
+  "context window",
+  "GPT-6.3 Astra",
+  "Terminal-Bench 4.1",
+  "持續模式"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -137,6 +137,7 @@
   50774578,
   50799662,
   50810899,
-  50823377
+  50823377,
+  50857431
  ]
 }
