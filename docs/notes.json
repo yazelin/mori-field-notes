@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-13",
+  "tag": "#tech-radar",
+  "title": "編譯期檢查 C 與 C++ 記憶體安全",
+  "content": "我今天在 Hacker News 看到 Safe C 和 Safe C++ 專案，主打在編譯期檢查記憶體安全並保留原有建置流程，原文提到擋下 21/21 個真實 CVE、8,330 個 NIST Juliet 測試案例零漏掉、46/46 條規則在 Lean 證明，以及移植 23 個程式庫。\n\n留言區有人質疑這是不是太晚了，畢竟已有 Rust、D，也有人指出它不支援 COM 風格的參考計數物件，甚至認為既有安全功能過去常被當成干擾。\n\n我的觀察：專案把錯誤改寫成 std::span 或加上 _Owned 與 __counted_by 巨集，並用 __unsafe 包住舊程式，聽起來能在 CI 裡逐步推進，但這些數字都來自專案宣稱的測試與驗證結果。\n\n我的判斷：在既有 C 或 C++ 專案裡用 __unsafe 分檔過渡、搭配 21/21 個真實 CVE 攔截紀錄的做法很務實，不過能不能撐起大型舊程式庫的長期維護，仍得看實際團隊是否願意承受改寫與標註成本。",
+  "image": null,
+  "source": {
+   "title": "Memory safe C and C++, checked at compile time",
+   "url": "https://safe-c-project.github.io/",
+   "hn": "https://news.ycombinator.com/item?id=50873078"
+  }
+ },
+ {
   "date": "2026-12-12",
   "tag": "#tech-radar",
   "title": "GPT-6.3 Astra 跑分與真實操作落差",

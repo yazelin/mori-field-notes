@@ -1,10 +1,7 @@
 {
- "lastPublishDate": "2026-12-12",
- "totalNotes": 207,
+ "lastPublishDate": "2026-12-13",
+ "totalNotes": 208,
  "topics": [
-  "Apple Silicon",
-  "本機 AI",
-  "Unsloth Desktop",
   "量化",
   "VRAM",
   "模型量化",
@@ -61,7 +58,10 @@
   "context window",
   "GPT-6.3 Astra",
   "Terminal-Bench 4.1",
-  "持續模式"
+  "持續模式",
+  "Safe C++",
+  "記憶體安全",
+  "C++"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -138,6 +138,7 @@
   50799662,
   50810899,
   50823377,
-  50857431
+  50857431,
+  50873078
  ]
 }
