@@ -50,7 +50,10 @@ class DailyNoteGateTests(unittest.TestCase):
 
         def fake_gemini(prompt, **_kwargs):
             prompts.append(prompt)
-            return json.dumps(replies[min(len(prompts) - 1, len(replies) - 1)], ensure_ascii=False)
+            reply = replies[min(len(prompts) - 1, len(replies) - 1)]
+            if isinstance(reply, Exception):
+                raise reply
+            return json.dumps(reply, ensure_ascii=False)
 
         material = {
             "id": 123,
@@ -139,6 +142,50 @@ class DailyNoteGateTests(unittest.TestCase):
         self.assertTrue(any("標籤「#unknown」" in error for error in errors))
         self.assertTrue(any("內文長度：目前" in error and "請補寫約" in error for error in errors))
         self.assertTrue(any("標題長度：目前 42 字；上限 40 字，請刪除約 2 字。" == error for error in errors))
+
+
+    def published(self):
+        return json.loads((self.root / "docs" / "notes.json").read_text(encoding="utf-8"))
+
+    def test_length_only_draft_is_kept_when_later_rewrites_fail_other_checks(self):
+        replies = [make_note("保留原文條件", long_content_773()),
+                   make_note("保留原文條件", OLD_JUDGMENT + "這些背景補充讓測試脈絡更完整。" * 12)]
+
+        exit_code, output, _prompts = self.run_main_with_replies(replies)
+
+        self.assertEqual(exit_code, 0)
+        self.assertIn("已截短", output)
+        self.assertTrue(self.published()[0]["content"].startswith(OPENING))
+
+    def test_length_only_draft_is_published_when_rewrite_times_out(self):
+        exit_code, output, _prompts = self.run_main_with_replies(
+            [make_note("保留原文條件", long_content_773()), TimeoutError("read timed out")])
+
+        self.assertEqual(exit_code, 0)
+        self.assertIn("已截短", output)
+        self.assertEqual(len(self.published()), 1)
+
+
+class GeminiRetryTests(unittest.TestCase):
+    OK = json.dumps({"candidates": [{"content": {"parts": [{"text": "好"}]}}]}).encode()
+
+    def call(self, outcomes):
+        replies = [o if isinstance(o, Exception) else io.BytesIO(o) for o in outcomes]
+        with patch.object(daily_note.urllib.request, "urlopen", side_effect=replies) as opened, \
+             patch("time.sleep"), contextlib.redirect_stdout(io.StringIO()):
+            return daily_note.gemini("x"), opened.call_count
+
+    def test_retries_timeout_and_reply_without_candidates(self):
+        self.assertEqual(self.call([TimeoutError("t"), b"{}", self.OK]), ("好", 3))
+
+    def test_gives_up_after_three_attempts(self):
+        with self.assertRaises(TimeoutError):
+            self.call([TimeoutError("t")] * 3)
+
+
+class CompanyNameTests(unittest.TestCase):
+    def test_simplified_company_names_are_replaced(self):
+        self.assertEqual(daily_note.fix_punct("英伟达、昇腾、腾讯、华为"), "英偉達、昇騰、騰訊、華為")  # speak-tw-ok
 
 
 if __name__ == "__main__":

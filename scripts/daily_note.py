@@ -14,7 +14,7 @@ env:
   SPEAK_TW              speak-tw CLI 路徑(缺了跳過語感閘門,CI 一定要給)
   DRY_RUN=1             只印結果不寫檔
 """
-import datetime as dt, difflib, html, json, os, re, subprocess, sys, urllib.request
+import datetime as dt, difflib, html, http.client, json, os, re, subprocess, sys, time, urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -29,6 +29,7 @@ VALID_TAGS = ["#tech-radar", "#til", "#opinion", "#bug-story", "#monthly"]
 CONTENT_MIN_CHARS = 150
 CONTENT_MAX_CHARS = 620
 TITLE_MAX_CHARS = 40
+GEMINI_ATTEMPTS = 3
 # 閘門有 7 項獨立檢查，另為英文建議保留一輪。
 MAX_REWRITES = 8
 
@@ -61,9 +62,16 @@ def gemini(prompt, search=False, json_mode=True, timeout=180):
         f"{GEMINI_BASE}/v1beta/models/{MODEL}:generateContent",
         json.dumps(body).encode(),
         {"Content-Type": "application/json", "x-goog-api-key": GEMINI_KEY})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        d = json.loads(r.read())
-    return "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
+    for attempt in range(1, GEMINI_ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                d = json.loads(r.read())
+            return "".join(p.get("text", "") for p in d["candidates"][0]["content"]["parts"])
+        except (OSError, http.client.HTTPException, ValueError, KeyError, IndexError) as e:
+            if attempt == GEMINI_ATTEMPTS:
+                raise
+            print(f"閘道呼叫失敗，重試 {attempt}/{GEMINI_ATTEMPTS}:", repr(e)[:160])
+            time.sleep(20 * attempt)
 
 
 def parse_json(raw, keys):
@@ -321,7 +329,9 @@ _FW = {",": "\uff0c", ";": "\uff1b", ":": "\uff1a", "?": "\uff1f", "!": "\uff01"
 
 
 TERM_FIX = {"酶": "酵素", "證明瞭": "證明了", "表明瞭": "表明了", "說明瞭": "說明了", "為瞭": "為了", "除瞭": "除了",
-            "到瞭": "到了", "成瞭": "成了", "有瞭": "有了"}  # Big5 沒有、台灣也不這樣用的字,直接換掉比叫模型重寫可靠
+            "到瞭": "到了", "成瞭": "成了", "有瞭": "有了",
+            "英伟达": "英偉達", "昇腾": "昇騰", "腾讯": "騰訊", "华为": "華為", "智谱": "智譜", "阶跃星辰": "階躍星辰",  # speak-tw-ok
+            "字节跳动": "字節跳動", "通义千问": "通義千問", "科大讯飞": "科大訊飛", "寒武纪": "寒武紀", "摩尔线程": "摩爾線程"}  # speak-tw-ok  # Big5 沒有、台灣也不這樣用的字,直接換掉比叫模型重寫可靠
 
 
 def fix_punct(text):
@@ -418,6 +428,10 @@ def trim_middle_sentences(content):
     return trimmed if len(trimmed) <= CONTENT_MAX_CHARS else content
 
 
+def only_too_long(note, errs):
+    return len(errs) == 1 and errs[0].startswith("內文長度：") and len(note["content"]) > CONTENT_MAX_CHARS
+
+
 def main():
     state = json.loads((ROOT / "state.json").read_text())
     notes = json.loads((ROOT / "docs" / "notes.json").read_text())
@@ -438,18 +452,29 @@ def main():
     note["content"] = fix_punct(note["content"]); note["title"] = fix_punct(note["title"])
     errs = gate(note)
     hints = style_hints(note)
+    spares = []  # 只有超長的稿子：重寫一直沒過或閘道掛掉時，拿來截短發出
     for _ in range(MAX_REWRITES):  # 每次都把當稿所有錯誤交給模型，英文只是建議，重寫後不再擋。
         if not errs and not hints:
             break
         print("重寫前檢查沒過：", errs + hints)
-        note = write_note(material, feedback="\n".join(errs + hints))
+        if only_too_long(note, errs):
+            spares.append(note)
+        try:
+            note = write_note(material, feedback="\n".join(errs + hints))
+        except (OSError, http.client.HTTPException, ValueError, KeyError, IndexError) as e:
+            print("::warning::重寫中斷:", repr(e)[:160])
+            break
         note["content"] = fix_punct(note["content"]); note["title"] = fix_punct(note["title"])
         errs = gate(note); hints = []
-    if len(errs) == 1 and errs[0].startswith("內文長度：") and len(note["content"]) > CONTENT_MAX_CHARS:
-        note["content"] = trim_middle_sentences(note["content"])
-        errs = gate(note)
-        if not errs:
-            print("已截短")
+    if errs:
+        if only_too_long(note, errs):
+            spares.append(note)
+        for spare in sorted(spares, key=lambda n: len(n["content"])):
+            trimmed = {**spare, "content": trim_middle_sentences(spare["content"])}
+            if not gate(trimmed):
+                note, errs = trimmed, []
+                print("已截短")
+                break
     if errs:
         print("::error::重寫仍沒過檢查：" + "；".join(errs))
         sys.exit(1)
