@@ -1,11 +1,7 @@
 {
- "lastPublishDate": "2026-12-16",
- "totalNotes": 209,
+ "lastPublishDate": "2026-12-17",
+ "totalNotes": 210,
  "topics": [
-  "模型量化",
-  "Qwen3.8-27B",
-  "Ternary Bonsai 2.5 27B",
-  "PrismML",
   "模型壓縮",
   "agent",
   "形式化驗證",
@@ -61,7 +57,11 @@
   "記憶體安全",
   "C++",
   "迴圈工程",
-  "AI 開發自動化"
+  "AI 開發自動化",
+  "Gemini Titanium",
+  "Fairwind Beacon",
+  "資安防禦",
+  "Prompt Injection"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -140,6 +140,7 @@
   50823377,
   50857431,
   50873078,
-  50903585
+  50903585,
+  50921547
  ]
 }

@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-17",
+  "tag": "#tech-radar",
+  "title": "Gemini Titanium 與高門檻資安防線",
+  "content": "我在 2026 年 12 月 16 日讀到 Google DeepMind 發表 Gemini Titanium，主打資安防禦並透過 Fairwind Beacon 層級提供給通過審查的夥伴。文章列出 SEC-bench Pro 92.2% pass@1、SRE-Bench 99.2% 成功率，以及 Gray Swan 的 Indirect Prompt Injection Benchmark 2.0 取得 0.3%（相較 Neon 的 2.3%）。\n\nHacker News 留言區有人質疑把反向工程列為較危險能力過於奇怪，也有人抱怨嚴格審核把中小團隊與獨立研究者擋在門外，甚至有人懷疑這類模型只會集中在少數機構手中。\n\n我的觀察是，文章宣稱在 Chrome 找出 140 個未知漏洞、五位研究人員 48 小時報出超過 100 個零日漏洞，但這些數字與效能指標都出自自家報告與官方測試情境，外部獨立重現仍有待時間檢驗。\n\n但嚴格門檻確實有其現實考量，畢竟漏洞挖掘與滲透測試能力一旦放寬，濫用風險就會同步升高；我的判斷是，Fairwind Beacon 與 0.3% 的提示詞注入攻擊率顯示 Google 寧可先鎖定高審查對象，也不急著把高風險資安模型全面開放給一般開發者。",
+  "image": null,
+  "source": {
+   "title": "Gemini Titanium",
+   "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+   "hn": "https://news.ycombinator.com/item?id=50921547"
+  }
+ },
+ {
   "date": "2026-12-16",
   "tag": "#opinion",
   "title": "自動合併 200 個 PR 之前，誰在顧那套控制迴圈",
