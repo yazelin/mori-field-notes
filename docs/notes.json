@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-18",
+  "tag": "#tech-radar",
+  "title": "Mistral 5 預覽版：跑分與實際邊界",
+  "content": "Mistral 在 2026 年 12 月 17 日公布 Mistral 5 預覽版，包含 95B 參數的 Nano 與 422B 參數的 Flash，主打在自家 monorepo 任務上從 6% 升到 60% 再到 77%。\n\n留言區與風向普遍對效率抱持期待，有人認為 Nano 適合資安掃描，但也有人指出 Mistral 前幾代模型沒達到跑分表現，且部分情境下封閉模型的輸出 token 成本反而更划算。\n\n我的觀察：官方大量引用自家 200 個 PR 基準、301 題多輪測試與 40.4 的 AA Intelligence Index 分數，卻把授權限制寫成「除非賺很多錢」，商業邊界仍需要看實際條款。\n\n我的判斷：在 Mistral 5 預覽版尚未通過量化與長流程驗證前，77% 的內部 PR 通過率只能當作起點，不能直接當成替換主力 agent 的依據。",
+  "image": null,
+  "chart": {
+   "type": "vs",
+   "title": "Mistral monorepo 任務通過率",
+   "before": {
+    "label": "Devstral 2",
+    "value": "6%"
+   },
+   "after": {
+    "label": "Mistral 5 Flash",
+    "value": "77%"
+   },
+   "delta": "6% -> 60% -> 77%",
+   "source": "Mistral 部落格",
+   "claimed": true
+  },
+  "source": {
+   "title": "Mistral 5 Nano and Flash",
+   "url": "https://mistral.ai/news/mistral-5/",
+   "hn": "https://news.ycombinator.com/item?id=50940325"
+  }
+ },
+ {
   "date": "2026-12-17",
   "tag": "#tech-radar",
   "title": "Gemini Titanium 與高門檻資安防線",

@@ -1,10 +1,7 @@
 {
- "lastPublishDate": "2026-12-17",
- "totalNotes": 210,
+ "lastPublishDate": "2026-12-18",
+ "totalNotes": 211,
  "topics": [
-  "模型壓縮",
-  "agent",
-  "形式化驗證",
   "Lean 4",
   "Anthropic",
   "Claude",
@@ -61,7 +58,10 @@
   "Gemini Titanium",
   "Fairwind Beacon",
   "資安防禦",
-  "Prompt Injection"
+  "Prompt Injection",
+  "Mistral 5",
+  "開放權重模型",
+  "基準測試"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -141,6 +141,7 @@
   50857431,
   50873078,
   50903585,
-  50921547
+  50921547,
+  50940325
  ]
 }
