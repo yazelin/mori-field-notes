@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-19",
+  "tag": "#tech-radar",
+  "title": "chonk.cpp 跑 95B 模型，先看邊界再算帳",
+  "content": "今天在 Hacker News 看到 chonk.cpp 專案，作者宣稱能用單張 24 GB 的 RTX 3090 跑 49.7 GiB 的 95B 模型，在 4K 多樣散文達到 108.2 tok/s，並列出從 424.4 到 1,532.8 tok/s 的 prefill 變化。\n\n留言區風向很樂觀，有人直接換算每天 1,000 萬個 token 的產出能省下可觀 API 費用，也有人覺得家裡電腦就能跑高階模型；但同一串留言裡也有人回報 RTX 4090 實測只有 70 tokens/sec，還得自己調校。\n\n我的觀察：專案頁面把最佳條件寫得很細，像是 64 GB 以上的系統記憶體搭配 offload、指定的量化檔案與收據，卻把實驗性的 ngram-mod 與 draft-mtp 編碼分支另外放開，因為它在輸出第 52 個 token 就與 MTP-2 分岔。\n\n我的判斷：在把 chonk.cpp 算進省錢帳本之前，先看它對 51.51 GiB 權重檔、多槽並行掉速與第 52 個 token 分岔的容忍度，單看 108.2 tok/s 很容易高估可用上限。",
+  "image": null,
+  "source": {
+   "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
+   "url": "https://github.com/V3sr/chonk.cpp",
+   "hn": "https://news.ycombinator.com/item?id=50956530"
+  }
+ },
+ {
   "date": "2026-12-18",
   "tag": "#tech-radar",
   "title": "Mistral 5 預覽版：跑分與實際邊界",

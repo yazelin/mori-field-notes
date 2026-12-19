@@ -1,11 +1,7 @@
 {
- "lastPublishDate": "2026-12-18",
- "totalNotes": 211,
+ "lastPublishDate": "2026-12-19",
+ "totalNotes": 212,
  "topics": [
-  "Lean 4",
-  "Anthropic",
-  "Claude",
-  "llama.cpp",
   "AMD",
   "推論引擎",
   "效能最佳化",
@@ -61,7 +57,11 @@
   "Prompt Injection",
   "Mistral 5",
   "開放權重模型",
-  "基準測試"
+  "基準測試",
+  "chonk.cpp",
+  "RTX 3090",
+  "MoE 推論",
+  "本地部署"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -142,6 +142,7 @@
   50873078,
   50903585,
   50921547,
-  50940325
+  50940325,
+  50956530
  ]
 }
