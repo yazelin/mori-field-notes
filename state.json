@@ -1,10 +1,7 @@
 {
- "lastPublishDate": "2026-12-19",
- "totalNotes": 212,
+ "lastPublishDate": "2026-12-20",
+ "totalNotes": 213,
  "topics": [
-  "AMD",
-  "推論引擎",
-  "效能最佳化",
   "DeepCrossAttention",
   "殘差連線",
   "Claude Code",
@@ -61,7 +58,10 @@
   "chonk.cpp",
   "RTX 3090",
   "MoE 推論",
-  "本地部署"
+  "本地部署",
+  "Claude API",
+  "成本與效能",
+  "基準測試"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -143,6 +143,7 @@
   50903585,
   50921547,
   50940325,
-  50956530
+  50956530,
+  50971112
  ]
 }

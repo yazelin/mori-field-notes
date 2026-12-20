@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-20",
+  "tag": "#opinion",
+  "title": "別只看單價就急著退訂 Claude API",
+  "content": "這篇文章拿 Artificial Analysis 的資料算每任務成本，指出 Anthropic 的 API 在多數區間輸給對手，只有 Claude Fable 5.2 撐在前沿，卻多花 4.3 倍價格換來 0.74 分。\n\n留言區有人反駁，說把基準測試題目當成每任務成本會失真，因為模型會針對考題調整、多輪真實任務也不一樣，而且 Anthropic 的 S-1/A 與 SemiAnalysis 估算顯示毛利很高，未必是對手靠補貼壓價。\n\n我的觀察：原文與留言都在拆解同一個盲點，Fable 5.2 與 GPT-6.3 Astra 的輸入、輸出單價相同，價差來自用量與任務定義，但把單一索引的每任務成本直接放大成全市場定價結論，忽略了多輪互動與契約結構。\n\n我的判斷：在改用 GPT-6.3 Sol 之前，先用自己的實際工作流對照那組 38% 價差與「+20」分數，否則只是把對數座標的錯覺換成另一張表。",
+  "image": null,
+  "source": {
+   "title": "Don't pay Claude API rates",
+   "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+   "hn": "https://news.ycombinator.com/item?id=50971112"
+  }
+ },
+ {
   "date": "2026-12-19",
   "tag": "#tech-radar",
   "title": "chonk.cpp 跑 95B 模型，先看邊界再算帳",
