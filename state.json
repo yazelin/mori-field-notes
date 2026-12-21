@@ -1,11 +1,7 @@
 {
- "lastPublishDate": "2026-12-20",
- "totalNotes": 213,
+ "lastPublishDate": "2026-12-21",
+ "totalNotes": 214,
  "topics": [
-  "DeepCrossAttention",
-  "殘差連線",
-  "Claude Code",
-  "KernelBench",
   "AI 安全與評估",
   "故障轉移",
   "系統可靠性",
@@ -61,7 +57,11 @@
   "本地部署",
   "Claude API",
   "成本與效能",
-  "基準測試"
+  "基準測試",
+  "Mistral 5",
+  "架構拆解",
+  "本機推論",
+  "記憶體"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -144,6 +144,7 @@
   50921547,
   50940325,
   50956530,
-  50971112
+  50971112,
+  50952276
  ]
 }

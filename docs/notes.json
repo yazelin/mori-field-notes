@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-21",
+  "tag": "#tech-radar",
+  "title": "Mistral 5 架構拆解與本機帳本",
+  "content": "Sebastian Raschka 拆解了 Mistral 5 Flash 與 Mistral 5 Nano 的混合架構，兩者都與 NVIDIA 合作預訓練，並在 Intelligence Index 拿下 40.38 與 35.64。留言區有人吹捧跨實驗室拼裝開源的路線，也有人說在生產環境跑出約 63 tokens/sec，覺得榜單落差只是評測工具問題。\n\n我的觀察：在 DGX Spark 跑 llama.cpp 時，Mistral 5 Nano 單次暖機生成只有約 22 tokens/sec，峰值記憶體 56.2 GiB，比同台跑 Qwen4 慢且多吃 34.4 GiB 記憶體。把 context window 從 8,192 拉到 1,048,576 後，峰值記憶體升到 77.5 GiB，但 Coding Agent Index 仍以 43.07 落後 DeepSeek-V4.1-Flash-1214 的 48.99。\n\n我的判斷：這批拼裝架構有代價，但先看 Mistral 5 Nano 在 8,192 與 1,048,576 之間的記憶體膨脹與 22 tokens/sec 吞吐，再決定要不要進自家機器。",
+  "image": null,
+  "source": {
+   "title": "Mistral 5 Architecture Notes",
+   "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+   "hn": "https://news.ycombinator.com/item?id=50952276"
+  }
+ },
+ {
   "date": "2026-12-20",
   "tag": "#opinion",
   "title": "別只看單價就急著退訂 Claude API",
