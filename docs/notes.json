@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-22",
+  "tag": "#tech-radar",
+  "title": "Opus 5.6 與 Sonnet 5.6 的護欄代價",
+  "content": "我在 Hacker News 看到 Anthropic 在 2026 年 12 月 21 日發表的 Claude Opus 5.6 與 Sonnet 5.6，官方主打原價升級、支援 Claude Duet 與 Claude 3D Builds，付費方案在 2026 年 12 月 21 日至 1 月 3 日期間用量上限最高提升至 2x。\n\n留言區風向立刻分成兩派：有人認為保守護欄能擋下風險、值得敬佩；也有人抱怨數學題被貼上「密碼分析」標籤直接拒絕，甚至質疑 Anthropic 變成生命科學機構的守門人。\n\n我的觀察：官方自己在 Medium effort 的 FrontierCode 2.0 寫出 Sonnet 5.6 拿 47% 但成本從 $0.37 升到 $0.59，在 Claude Code 預設設定下也多約 10% 成本，同篇卻又說「priced the same per token」。\n\n我的判斷：先別急著把「原價升級」當成免死金牌，在 CVE Rediscovery 拿 91.2% 還得關掉資安與生物護欄的前提下，Opus 5.6 的真實可用度只能靠自家工作流與誤判率重算。",
+  "image": null,
+  "chart": {
+   "type": "vs",
+   "title": "Sonnet 5.6 Medium effort 每次 rollout 成本",
+   "before": {
+    "label": "Sonnet 5.5（15%）",
+    "value": "$0.37"
+   },
+   "after": {
+    "label": "Sonnet 5.6（47%）",
+    "value": "$0.59"
+   },
+   "delta": "$0.37 -> $0.59",
+   "source": "Anthropic 公告",
+   "claimed": true
+  },
+  "source": {
+   "title": "Opus 5.6 and Sonnet 5.6",
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "hn": "https://news.ycombinator.com/item?id=50995718"
+  }
+ },
+ {
   "date": "2026-12-21",
   "tag": "#tech-radar",
   "title": "Mistral 5 架構拆解與本機帳本",
