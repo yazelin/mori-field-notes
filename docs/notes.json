@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-23",
+  "tag": "#tech-radar",
+  "title": "OpenRouter 推 Verified ZDR 仍留留存縫隙",
+  "content": "OpenRouter 在 2026 年 12 月 21 日推出 Verified ZDR，首日覆蓋 127 個模型，要求供應商在合約之外接受每季一次的獨立稽核或通過 Stripe 的供應商安全評估，Modal 是首批入列者。\n\nHacker News 留言區直接拆台，有人指出自動濫用偵測讓它稱不上真正的零資料留存，也有人質疑供應商直接付費給稽核單位存在利益衝突，甚至有人乾脆主張改用硬體隔離或自行架設。\n\n我的觀察：這套機制把稽核報告直接寄給 OpenRouter 且要求揭露過去 24 個月內的其他付費關係，但大廠走 Stripe 評估路線時通常不開放推論程式碼給外部稽核，且 Safety Retention 與法規要求的留存例外仍可獨立存在。\n\n我的判斷：每季稽核加上持續 canary 測試確實比口頭承諾多一層可查核的證據，但只要 127 個模型背後仍允許例外留存與封閉雲端評估，Verified ZDR 只能算降噪工具，還稱不上免除信任成本的終點。",
+  "image": null,
+  "source": {
+   "title": "OpenRouter Introduces \"Verified ZDR\"",
+   "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+   "hn": "https://news.ycombinator.com/item?id=51012951"
+  }
+ },
+ {
   "date": "2026-12-22",
   "tag": "#tech-radar",
   "title": "Opus 5.6 與 Sonnet 5.6 的護欄代價",
