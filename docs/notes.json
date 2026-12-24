@@ -1,5 +1,31 @@
 [
  {
+  "date": "2026-12-24",
+  "tag": "#tech-radar",
+  "title": "Firecracker 與 gVisor 的沙箱取捨",
+  "content": "E2B 這篇比較文把 AI agent 沙箱拉回核心問題：要完整 Linux 核心還是使用者空間模擬，文章指出 Firecracker 啟動時間可到 125 ms，記憶體開銷可到 5 MiB，而 gVisor 只實作 385 個 amd64 系統呼叫中的 295 個。\n\nHacker News 留言區有人認為在既有測試流程下 gVisor 麻煩最少且只慢 5%，也有人提到在自己的測試裡 runc 基準是 23 s，gVisor 落在 47-61 s，甚至有人直接改用 Cloud Hypervisor 或 Kata。\n\n我的觀察：兩邊在 2026 年都交出漏洞紀錄，Firecracker 出現過 PwnEscape 與 CVE-2026-122192，gVisor 則有 CVE-2026-96812 與 systrap 加上 directfs 鏈，證明沒有哪種隔離能免於修補。\n\n我的判斷：若工作負載需要跑 Docker 與完整核心功能，直接採用 Firecracker 與 userfaultfd 還原路徑比硬撐 gVisor 旗標更務實，但 GPU 直通與快照限制仍得先算清楚。",
+  "image": null,
+  "chart": {
+   "type": "stat",
+   "title": "Firecracker 啟動時間上限",
+   "value": "125 ms",
+   "label": "InstanceStart 到 guest /sbin/init 的啟動時間上限",
+   "extras": [
+    {
+     "label": "記憶體開銷",
+     "value": "5 MiB"
+    }
+   ],
+   "source": "E2B（引用 Firecracker 文件，2026 年 12 月 16 日）",
+   "claimed": true
+  },
+  "source": {
+   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+   "hn": "https://news.ycombinator.com/item?id=51028083"
+  }
+ },
+ {
   "date": "2026-12-23",
   "tag": "#tech-radar",
   "title": "OpenRouter 推 Verified ZDR 仍留留存縫隙",
