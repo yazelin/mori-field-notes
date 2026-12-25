@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-25",
+  "tag": "#tech-radar",
+  "title": "Pangram 誤判拆解與時間盲點",
+  "content": "XDA 主編 Adam Conway 花了 3 個月測試 AI 偵測器 Pangram，在 2025 年隨機抽出的 19 篇文章中，有 6 篇被標出疑似 AI 生成片段。他把某段文字裡的年份從 2026 改成 2019，AI 比例就從 74.66% 掉到 13.61%；同一篇文章改用 Pangram 4.1 重掃，也從 Pangram 4.0 的 73.11% 降到 55.80%。\n\n留言區與支持者常說，Pangram 用 2022 年前的人類文本做基準本來就難免有時間落差，也有人認為只要先懷疑對象再查就好，甚至質疑這篇報導本身在外部社群有爭議。\n\n我的觀察：Pangram 主打 1 萬分之 1 的誤判率，卻在 2026 年 12 月 3 日募得 5,000 萬美元後被塞進教室、招募與法庭場景，但單一數字或版本切換就能讓分數大幅跳動，代表對外口徑與實際穩定度之間有明顯落差。\n\n我的判斷：這篇實測把 74.66% 改到 13.61% 的細節攤開，但作者自建模型與單篇改寫仍需更多外部重現，在 Pangram 說清楚 781,981 筆基準與版本差異前，我不會把它的分數當成定論。",
+  "image": null,
+  "source": {
+   "title": "I spent three months investigating Pangram's false positives",
+   "url": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/",
+   "hn": "https://news.ycombinator.com/item?id=51023662"
+  }
+ },
+ {
   "date": "2026-12-24",
   "tag": "#tech-radar",
   "title": "Firecracker 與 gVisor 的沙箱取捨",

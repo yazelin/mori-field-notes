@@ -1,11 +1,7 @@
 {
- "lastPublishDate": "2026-12-24",
- "totalNotes": 217,
+ "lastPublishDate": "2026-12-25",
+ "totalNotes": 218,
  "topics": [
-  "快取",
-  "open-weight",
-  "Artificial Analysis",
-  "Kimi K3.1 Pro",
   "Claude Fable 5.2",
   "Weavon",
   "Pandoc",
@@ -61,7 +57,11 @@
   "Firecracker",
   "gVisor",
   "AI agent 沙箱",
-  "隔離邊界"
+  "隔離邊界",
+  "AI 偵測器",
+  "Pangram",
+  "誤判率",
+  "獨立驗證"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -148,6 +148,7 @@
   50952276,
   50995718,
   51012951,
-  51028083
+  51028083,
+  51023662
  ]
 }
