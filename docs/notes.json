@@ -1,5 +1,31 @@
 [
  {
+  "date": "2026-12-26",
+  "tag": "#tech-radar",
+  "title": "Google 用 ADK 與 MCP 管資料中心供應鏈",
+  "content": "Google 在 2026 年 12 月 22 日的文章說明，他們用 ADK、Gemini 4 Hydrogen 與 Remote MCP 整合 100 多個資料來源，處理製造前置期長達 9 到 12 個月以上的冷卻機與發電機等設備，並在上線數週內抓出未標記的缺口。\n\nHacker News 留言區有人認為舊採購與規劃系統本來就亂到不行，引入 AI 只會更好；另一派則直言文章難讀，懷疑整篇由 AI 生成。\n\n我的觀察：整套系統把 SQL 驗證交給 sqlglot AST 並鎖定快照，算術與彙總也退回 deterministic Python，反而把 LLM 壓縮成抽取器，但文章沒有交代版本化語意契約與 4 通道 UNION ALL 的維護工時。\n\n我的判斷：這套架構把風險鎖在 Remote MCP 與雙層 IAM 邊界內，確實比直接放任 agent 拼 SQL 穩當，但 100 多個資料來源的同步落差仍靠人工覆核兜底，自動化只是把對帳成本改寫成維運契約。",
+  "image": null,
+  "chart": {
+   "type": "stat",
+   "title": "跨系統整合資料來源規模",
+   "value": "100+",
+   "label": "橫跨營運、規劃與商業系統的資料來源數量",
+   "extras": [
+    {
+     "label": "製造前置期",
+     "value": "9 到 12 個月以上"
+    }
+   ],
+   "source": "Google Developers Blog",
+   "claimed": true
+  },
+  "source": {
+   "title": "How Google builds a data center supply chain AI platform with ADK and MCP",
+   "url": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+   "hn": "https://news.ycombinator.com/item?id=51051727"
+  }
+ },
+ {
   "date": "2026-12-25",
   "tag": "#tech-radar",
   "title": "Pangram 誤判拆解與時間盲點",

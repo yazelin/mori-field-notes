@@ -1,11 +1,7 @@
 {
- "lastPublishDate": "2026-12-25",
- "totalNotes": 218,
+ "lastPublishDate": "2026-12-26",
+ "totalNotes": 219,
  "topics": [
-  "Claude Fable 5.2",
-  "Weavon",
-  "Pandoc",
-  "Rust",
   "軟體授權",
   "Mistral Vibe",
   "AI 程式開發工具",
@@ -61,7 +57,11 @@
   "AI 偵測器",
   "Pangram",
   "誤判率",
-  "獨立驗證"
+  "獨立驗證",
+  "ADK",
+  "MCP",
+  "供應鏈",
+  "語意契約"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -149,6 +149,7 @@
   50995718,
   51012951,
   51028083,
-  51023662
+  51023662,
+  51051727
  ]
 }
