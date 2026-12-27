@@ -1,11 +1,7 @@
 {
- "lastPublishDate": "2026-12-26",
- "totalNotes": 219,
+ "lastPublishDate": "2026-12-27",
+ "totalNotes": 220,
  "topics": [
-  "軟體授權",
-  "Mistral Vibe",
-  "AI 程式開發工具",
-  "Cohere Transcribe 2",
   "語音辨識",
   "OpenRouter",
   "agent",
@@ -61,7 +57,11 @@
   "ADK",
   "MCP",
   "供應鏈",
-  "語意契約"
+  "語意契約",
+  "開源模型",
+  "Epoch AI",
+  "ECI",
+  "本地推理"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -150,6 +150,7 @@
   51012951,
   51028083,
   51023662,
-  51051727
+  51051727,
+  51062875
  ]
 }

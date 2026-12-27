@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-27",
+  "tag": "#tech-radar",
+  "title": "筆電開源模型追上前沿要多久",
+  "content": "Epoch AI 統計自 2024 年 1 月以來，能塞進 48GB MacBook Pro 的 400 億參數以下開源模型，平均落後前沿模型 11.2 個月；留言區則有人直接拆台，認為把綜合分數當等價很牽強，實際跑 function calling 容易卡迴圈，且記憶體限制讓本地端很難頂替雲端。\n\n我的觀察：平均 11.2 個月聽起來像收斂，但拆開看斜率其實在拉開，前沿每年漲 17.2 分，400 億以下開源模型只有 13.5 分，時間差從 2024 年 1 月的 6.3 個月擴大到 2026 年 12 月的 16.2 個月。\n\n另一方面，單項能力並不齊頭並進，Muse Glimmer 1.5 在 Terminal-Bench 4.1 落後 6.4 個月，但 Qwen4 35B-A3B 在 SimpleQA Verified 落後 28.5 個月，離線事實記憶仍吃參數規模。\n\n我的判斷：在 48GB 記憶體與 256,000 個 token 的 context window 邊界下，我會把 11.2 個月當成程式與推理的參考上限，改用自家工作流測工具呼叫與長對話退化，單靠 ECI 總分不能決定退訂 API。",
+  "image": null,
+  "chart": {
+   "type": "vs",
+   "title": "ECI 時間差變化",
+   "before": {
+    "label": "2024 年 1 月",
+    "value": "6.3 個月"
+   },
+   "after": {
+    "label": "2026 年 12 月",
+    "value": "16.2 個月"
+   },
+   "delta": "平均 11.2 個月",
+   "source": "Epoch AI",
+   "claimed": true
+  },
+  "source": {
+   "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+   "hn": "https://news.ycombinator.com/item?id=51062875"
+  }
+ },
+ {
   "date": "2026-12-26",
   "tag": "#tech-radar",
   "title": "Google 用 ADK 與 MCP 管資料中心供應鏈",
