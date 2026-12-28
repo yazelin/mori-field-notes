@@ -1,5 +1,32 @@
 [
  {
+  "date": "2026-12-28",
+  "tag": "#tech-radar",
+  "title": "單台 GB10 跑 510 GB 模型的代價",
+  "content": "有人把 510 GB 的 DeepSeek-V4.1-Flash-1214 硬塞進單台只有 128 GB 記憶體的 GB10，透過改寫 spark-engine 做量化、推測解碼與 SSD 卸載，讓 12 組提示的平均速度從 12.4 提到 37.3 tok/s，單次前向傳遞也從 255 ms 降到 84 ms。\n\n留言區有人直接把整篇拆成「沒什麼祕密配方，主要就是量化權重」，還順勢把雙機版吹成接近 Claude 5 水準；但把 2-bit 量化當萬靈丹會漏掉代價，單字母硬題在 1,000 題從 70.8% 掉到 67.6%，德文 600 題也從 78.5% 降到 74.8%。\n\n我的觀察：這篇最誠實的地方在於先算頻寬天花板，SSD 頂多 12 GB/s、記憶體約 225 GB/s，光靠把專家壓到 2-bit 就把速度從 12.4 拉到 30.3 tok/s，後面 io_uring 與預取只是修邊角，連「嗨」這類短提示亂碼都得靠保留 22 個起始專家才止血。\n\n我的判斷：在單台 128 GB 機器上硬撐大型混合專家模型，2-bit 量化與 84 ms 單次傳遞換來的是可跑的吞吐，但硬題準確率下滑與長提示 io_uring 拖慢 4% 到 21% 的毛病還在，別把單機調校誤當成無損替代。",
+  "image": null,
+  "chart": {
+   "type": "vs",
+   "title": "單次前向傳遞耗時對照",
+   "before": {
+    "label": "調校前",
+    "value": "255 ms"
+   },
+   "after": {
+    "label": "調校後",
+    "value": "84 ms"
+   },
+   "delta": "255 ms -> 84 ms",
+   "source": "runtimenotes.com",
+   "claimed": true
+  },
+  "source": {
+   "title": "Optimizing DeepSeek-v4.1-Flash-1214 inference on a single GB10",
+   "url": "https://runtimenotes.com/blog/optimizing-deepseek-v4-1-flash-1214-inference-on-a-single-gb10/",
+   "hn": "https://news.ycombinator.com/item?id=51079145"
+  }
+ },
+ {
   "date": "2026-12-27",
   "tag": "#tech-radar",
   "title": "筆電開源模型追上前沿要多久",

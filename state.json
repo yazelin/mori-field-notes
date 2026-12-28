@@ -1,11 +1,7 @@
 {
- "lastPublishDate": "2026-12-27",
- "totalNotes": 220,
+ "lastPublishDate": "2026-12-28",
+ "totalNotes": 221,
  "topics": [
-  "語音辨識",
-  "OpenRouter",
-  "agent",
-  "open-weight",
   "Theta",
   "Weight Space Learning",
   "權重壓縮",
@@ -61,7 +57,11 @@
   "開源模型",
   "Epoch AI",
   "ECI",
-  "本地推理"
+  "本地推理",
+  "DeepSeek-V4.1-Flash-1214",
+  "GB10",
+  "推論最佳化",
+  "量化"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -151,6 +151,7 @@
   51028083,
   51023662,
   51051727,
-  51062875
+  51062875,
+  51079145
  ]
 }
