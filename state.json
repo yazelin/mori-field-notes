@@ -1,11 +1,7 @@
 {
- "lastPublishDate": "2026-12-28",
- "totalNotes": 221,
+ "lastPublishDate": "2026-12-29",
+ "totalNotes": 222,
  "topics": [
-  "Theta",
-  "Weight Space Learning",
-  "權重壓縮",
-  "潛在空間",
   "agent",
   "MCP",
   "context window",
@@ -61,7 +57,11 @@
   "DeepSeek-V4.1-Flash-1214",
   "GB10",
   "推論最佳化",
-  "量化"
+  "量化",
+  "DeepSeek",
+  "kernel 優化",
+  "開源與閉源",
+  "RSI"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -152,6 +152,7 @@
   51023662,
   51051727,
   51062875,
-  51079145
+  51079145,
+  51093131
  ]
 }

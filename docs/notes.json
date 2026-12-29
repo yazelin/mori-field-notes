@@ -1,5 +1,26 @@
 [
  {
+  "date": "2026-12-29",
+  "tag": "#opinion",
+  "title": "DeepSeek 工程師的自白與算力焦慮",
+  "content": "這篇 Hacker News 轉載的年度回顧，記錄 DeepSeek 研究員 Liu Shengyu 談他負責核心 attention kernel 的經驗與焦慮；他在 2025 年 4 月加入團隊，並在 2026 年上半年把華為平台的 attention kernel 張量單元使用率推到超過 98%。\n\n留言區先跑出幾種反駁與補充：有人質疑翻譯帶了個人立場，有人點出原文把黃金時代寫成「錯覺」比譯文更暗黑，也有人直接問扣除知識後是否真有 RSI 跡象。\n\n我的觀察：作者一邊寫出 300 tokens/秒與數千瓦到數百萬瓦的想像，一邊承認自己仍在整理 agent 軌跡、產生訓練資料並提供回饋；但這份自述把開源理想與地緣政治對立綁在一起，情緒張力遠高於可驗證的工程證據。\n\n我的判斷：我把這篇當成高強度敘事樣本而非技術定論，尤其「超過 98%」這組數字缺乏獨立量測，只證明作者對自己被模型取代的焦慮已經蓋過冷靜驗證。",
+  "image": null,
+  "chart": {
+   "type": "stat",
+   "title": "華為平台 attention kernel 使用率",
+   "value": "超過 98%",
+   "label": "作者自述張量單元使用率",
+   "extras": [],
+   "source": "Fred Gao 轉載之 Liu Shengyu 2026 年度回顧",
+   "claimed": true
+  },
+  "source": {
+   "title": "The Mind of a DeepSeek Engineer",
+   "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+   "hn": "https://news.ycombinator.com/item?id=51093131"
+  }
+ },
+ {
   "date": "2026-12-28",
   "tag": "#tech-radar",
   "title": "單台 GB10 跑 510 GB 模型的代價",
