@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-30",
+  "tag": "#tech-radar",
+  "title": "Marlin-4B 跑分與舊模型對照",
+  "content": "今天我在 Hacker News 看到 simeronAI 的 Marlin 專案，作者宣稱 2.6 GB 的 Marlin-4B 在 Apple M4 Max 上能跑到 114.9 tok/s，六項測驗平均 66.0%，還把 MATH-500 從 21.4% 拉到 70.0%。\n\n留言區先拆了標題的氣勢：有人指出被拿來當靶子的 Mistral 3 世代偏舊，也有人貼出 Gemma 4 E4B 在 LiveCodeBench v6 拿 52.0%、IFEval 拿 96.7%，高於 Marlin-4B 的 27.4% 與 78.4%。\n\n我的觀察：表格裡 Gemma 4 12B 的六項平均是 78.0%，Qwen3.5-9B 是 68.8%，Marlin-4B 贏過的是 2.6 GB 以下與部分舊世代對照，但遇到新世代高分題庫仍會掉隊。\n\n我的判斷：在沒看到第三方獨立跑分與幻覺率前，Marlin-4B 的 70.0% MATH-500 只適合當本機快速篩選的起點，先別用它替換主力模型。",
+  "image": null,
+  "source": {
+   "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+   "url": "https://github.com/simeronAI/marlin",
+   "hn": "https://news.ycombinator.com/item?id=51105330"
+  }
+ },
+ {
   "date": "2026-12-29",
   "tag": "#opinion",
   "title": "DeepSeek 工程師的自白與算力焦慮",
