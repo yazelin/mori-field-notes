@@ -365,10 +365,18 @@ def pick_voice(material, limit=2):
         return []
 
 
+def _units(text):
+    """拆成比對單位:一個英文單字或數字算 1 個,其他每個字算 1 個,空白不算。"""
+    return re.findall(r"[A-Za-z0-9]+|[^\sA-Za-z0-9]", text)
+
+
 def copied_voice(text, min_len=8):
-    """內文照抄人設裡的舊判斷(連續 min_len 字以上相同)就回傳那一句。"""
+    """內文照抄人設裡的舊判斷(連續 min_len 個單位以上相同)就回傳那一句。
+    用單位而不用字元數:「Mistral 」含空格就有 8 個字元,只提到公司名會被當成照抄(2026-12-30 因此停發)。"""
+    units = _units(text)
     for line in VOICE_LINES:
-        m = difflib.SequenceMatcher(None, text, line, autojunk=False).find_longest_match(0, len(text), 0, len(line))
+        old = _units(line)
+        m = difflib.SequenceMatcher(None, units, old, autojunk=False).find_longest_match(0, len(units), 0, len(old))
         if m.size >= min_len:
             return line
     return None
