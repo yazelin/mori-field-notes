@@ -115,6 +115,20 @@ class DailyNoteGateTests(unittest.TestCase):
         self.assertNotIn("已截短", output)
         self.assertEqual(json.loads((self.root / "docs" / "notes.json").read_text(encoding="utf-8")), [])
 
+    def test_shared_product_names_are_not_copied_judgment(self):
+        # 2026-12-30 停發:「Mistral 」含空格剛好 8 個字元,提到這家公司就被當成照抄
+        lines = ["Mistral 5 混合架構需先算記憶體膨脹與吞吐再決定",
+                 "跑完整核心時 Firecracker 搭 userfaultfd 較務實，需算清限制",
+                 "Verified ZDR 稽核與 canary 僅降噪，例外留存仍需信任成本"]
+        with patch.object(daily_note, "VOICE_LINES", lines):
+            for text in ("2.6 GB 的 Marlin-4B 贏過 Mistral 24B 與 Gemma 12B。",
+                         "Mistral 5 Nano 在這張卡上跑出 107.9 tok/s。",
+                         "他們改用 Firecracker 隔離，Verified ZDR 則另外計價。"):
+                self.assertIsNone(daily_note.copied_voice(text), text)
+            for text, line in (("我的判斷：混合架構需先算記憶體膨脹與吞吐，再談採用。", lines[0]),
+                               ("所以 Verified ZDR 稽核與 canary 僅降噪而已。", lines[2])):
+                self.assertEqual(daily_note.copied_voice(text), line)
+
     def test_rewrite_prompt_includes_all_current_gate_failures(self):
         initial = make_note("標題" * 21, OLD_JUDGMENT)
         initial["tag"] = "#unknown"
