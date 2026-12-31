@@ -1,11 +1,7 @@
 {
- "lastPublishDate": "2026-12-30",
- "totalNotes": 223,
+ "lastPublishDate": "2026-12-31",
+ "totalNotes": 224,
  "topics": [
-  "GPT-6.3 Astra",
-  "Terminal-Bench 4.1",
-  "持續模式",
-  "Safe C++",
   "記憶體安全",
   "C++",
   "迴圈工程",
@@ -61,7 +57,11 @@
   "RSI",
   "Marlin-4B",
   "KV 記憶體",
-  "基準測試"
+  "基準測試",
+  "LLM",
+  "Transformer",
+  "RoPE",
+  "Hacker News"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -154,6 +154,7 @@
   51062875,
   51079145,
   51093131,
-  51105330
+  51105330,
+  51120884
  ]
 }

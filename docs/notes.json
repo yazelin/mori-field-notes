@@ -1,5 +1,31 @@
 [
  {
+  "date": "2026-12-31",
+  "tag": "#tech-radar",
+  "title": "視覺化拆解 LLM 仍缺了什麼",
+  "content": "我今天在 Hacker News 看到 Jonathan Huang 在 2026 年 12 月 29 日發表的圖解文章，用 12 個 token 的詞彙表與 3 維 embedding 示範 bigram 與 Transformer 如何預測下一個字。\n\n留言區風向多半肯定排版像數學教科書，但也有人反駁它只按順序描述前向計算，卻沒交代權重怎麼學出來，少了梯度與反向傳播就容易把矩陣乘法看成魔法。\n\n我的觀察：文章確實把注意力矩陣、殘差串流與 RoPE 拆得夠白，也用 20,736 筆查表項目點出 n-gram 爆炸的問題；但灰字配白底的對比度太吃力，而且截斷在 RoPE 之後，連推理模型與工具呼叫都沒碰到。\n\n我的判斷：這篇適合當作入門前哨，不過它只停在 12 個 token 的靜態推演與未完的 RoPE 示意，要理解真實模型行為還得自己補齊訓練與推理機制。",
+  "image": null,
+  "chart": {
+   "type": "stat",
+   "title": "示範查表規模",
+   "value": "20,736",
+   "label": "文章舉例的查表項目數",
+   "extras": [
+    {
+     "label": "示範詞彙表",
+     "value": "12 個 token"
+    }
+   ],
+   "source": "How LLMs work · Jonathan Huang",
+   "claimed": true
+  },
+  "source": {
+   "title": "How LLMs work, an intuitive and visual guide",
+   "url": "https://www.jonathanlhuang.com/llms/",
+   "hn": "https://news.ycombinator.com/item?id=51120884"
+  }
+ },
+ {
   "date": "2026-12-30",
   "tag": "#tech-radar",
   "title": "Marlin-4B 跑分與舊模型對照",
