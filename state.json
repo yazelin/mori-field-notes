@@ -1,11 +1,7 @@
 {
- "lastPublishDate": "2026-12-31",
- "totalNotes": 224,
+ "lastPublishDate": "2027-01-01",
+ "totalNotes": 225,
  "topics": [
-  "記憶體安全",
-  "C++",
-  "迴圈工程",
-  "AI 開發自動化",
   "Gemini Titanium",
   "Fairwind Beacon",
   "資安防禦",
@@ -61,7 +57,11 @@
   "LLM",
   "Transformer",
   "RoPE",
-  "Hacker News"
+  "Hacker News",
+  "Grok 5",
+  "SpaceX Super Intelligence",
+  "推論成本",
+  "強化學習"
  ],
  "monthlyStats": {
   "2026-02": 36,
@@ -155,6 +155,7 @@
   51079145,
   51093131,
   51105330,
-  51120884
+  51120884,
+  51138528
  ]
 }

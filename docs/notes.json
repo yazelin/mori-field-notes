@@ -1,5 +1,36 @@
 [
  {
+  "date": "2027-01-01",
+  "tag": "#tech-radar",
+  "title": "Grok 5 測試版拆解：算力堆疊與成本帳",
+  "content": "我今天在 Hacker News 看到 SpaceX Super Intelligence 釋出 Grok 5 測試版，宣稱採用 1.8 兆參數循環 transformer 架構、以 100 兆個 token 訓練，並在 220,000 顆 NVIDIA GPU 上花 11 天跑完，測試期間 API 還給 50% 折扣。\n\n留言區風向偏向肯定工程迭代速度，有人認為重寫強化學習管線與推論引擎抓對瓶頸，甚至有留言從 8 個月前 Grok 4.5 的 1.5 兆參數推論出訓練速度暴增約 20 倍，懷疑護城河正在消失。\n\n我的觀察：官方把 CodeBench 4.1 單次成本壓到 4.27 美元，對比 Opus 5.6 的 15.62 美元確實好看，但測試版折扣與自家基準不能直接等同正式工作流；另外每機架 86% 額定功耗與推論機群達 Grok 4.7 的 5 倍 token 吞吐量，都高度綁定 GB300 NVL72 與自研 CUDA 路徑。\n\n我的判斷：我不會只看 50% 折扣或 94.8% 的 SpaceX GNC Eval 就把 Grok 5 放進主力，先等測試版折扣結束、重算真實 agent 任務的單位成本與回退率再決定。",
+  "image": null,
+  "chart": {
+   "type": "bars",
+   "title": "CodeBench 4.1 單次任務成本",
+   "items": [
+    {
+     "label": "Opus 5.6",
+     "value": 15.62,
+     "display": "$15.62"
+    },
+    {
+     "label": "Grok 5 Beta",
+     "value": 4.27,
+     "display": "$4.27"
+    }
+   ],
+   "extras": [],
+   "source": "SpaceX Super Intelligence",
+   "claimed": true
+  },
+  "source": {
+   "title": "Grok 5",
+   "url": "https://spacexsi.com/news/grok-5",
+   "hn": "https://news.ycombinator.com/item?id=51138528"
+  }
+ },
+ {
   "date": "2026-12-31",
   "tag": "#tech-radar",
   "title": "視覺化拆解 LLM 仍缺了什麼",
