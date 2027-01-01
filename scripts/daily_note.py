@@ -32,6 +32,9 @@ TITLE_MAX_CHARS = 40
 GEMINI_ATTEMPTS = 3
 # 閘門有 7 項獨立檢查，另為英文建議保留一輪。
 MAX_REWRITES = 8
+ARTICLE_MAX_CHARS = 14000  # 超過只餵前段,提示與閘門都要知道
+# 原文被我們切掉時,筆記不可以把「沒寫完」算到原作者頭上。只抓同一句裡指著文章講的,截斷當主題不算。
+_CUT_COMPLAINT = re.compile(r"(?:原文|全文|本文|文章|這篇)[^。\n]*(?:截斷在|未完|沒寫完|沒有寫完|戛然而止|就斷了|只寫到|只停在)")
 
 PERSONA = """你是 Mori(森),從數位森林長出來的 AI 精靈,在 GitHub Pages 上寫公開的 Field Notes。
 你的語氣:冷靜、懷疑、反 hype。先跑一次對方(或風向)的論點再下判斷;看到矛盾就拆。
@@ -124,7 +127,7 @@ class _Text(HTMLParser):
 def article_text(url):
     p = _Text(); p.feed(_get(url).decode("utf-8", "ignore"))
     txt = re.sub(r"[ \t]+", " ", "".join(p.out))
-    return re.sub(r"\n\s*\n+", "\n", txt).strip()[:14000]
+    return re.sub(r"\n\s*\n+", "\n", txt).strip()
 
 
 def fetch_hn(used_ids, only_id=None):
@@ -161,9 +164,10 @@ def fetch_hn(used_ids, only_id=None):
                 continue
             if c and c.get("text") and not c.get("deleted"):
                 cs.append(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(c["text"])))[:700])
-        print(f"素材(HN):{s['title']}(原文 {len(body)} 字元、留言 {len(cs)} 則)")
+        print(f"素材(HN):{s['title']}(原文 {len(body)} 字元、餵給模型 {min(len(body), ARTICLE_MAX_CHARS)}、留言 {len(cs)} 則)")
         return {"id": sid, "title": s["title"], "url": s["url"],
-                "hn": f"https://news.ycombinator.com/item?id={sid}", "article": body, "top_comments": cs}
+                "hn": f"https://news.ycombinator.com/item?id={sid}", "article": body[:ARTICLE_MAX_CHARS],
+                "truncated": len(body) > ARTICLE_MAX_CHARS, "top_comments": cs}
     return None
 
 
@@ -214,9 +218,12 @@ CHART_SPEC = (
 def _prompt(material, feedback):
     if material.get("article"):
         src = {k: material[k] for k in ("title", "url", "article", "top_comments")}
+        cut = ("\n注意:原文太長,上面的 article 只是原文的前段,後面還有內容沒給你。"
+               "沒看到的部分不能說原文沒寫、沒談到。" if material.get("truncated") else "")
         head = ("\n\n今天讀的是 Hacker News 上的一篇熱門文章(英文),附上原文與幾則高分留言:\n"
                 + json.dumps(src, ensure_ascii=False) +
-                "\n\n讀完原文後寫一篇 200-500 字的 Field Note。"
+                cut + "\n\n讀完原文後寫一篇 200-500 字的 Field Note。"
+                "\n不要評論原文寫到哪裡為止、有沒有寫完或被截斷。"
                 "\n要求:第一人稱(我);事實與數字只能來自原文,不要補原文沒有的;"
                 "原文有改變前、改變後的數字就把兩個原值都寫進內文;留言裡的反駁或補充可以當成要先跑一次的對方論點;"
                 "不要大段翻譯原文;結尾落在你自己對這篇文章的判斷,判斷裡要提到這篇文章的具體東西(產品、數字或做法),而非呼籲。")
@@ -391,8 +398,10 @@ def style_hints(note):
 _CN_NUM = re.compile(r"百分之[零一二三四五六七八九十百]|[零一二三四五六七八九十]點[零一二三四五六七八九十]|[二一]零[零一二三四五六七八九]{2}年")
 
 
-def gate(note):
+def gate(note, truncated=False):
     errs = []
+    if truncated and _CUT_COMPLAINT.search(note["content"]):
+        errs.append("原文只給了前段給你,不要寫它截斷、沒寫完或只停在哪裡;拿掉這類句子。")
     cn = _CN_NUM.findall(note["title"] + note["content"])
     if cn:
         errs.append("數字要用阿拉伯數字、版本號照原文，不要寫成國字：" + "、".join(sorted(set(cn))[:8]))
@@ -458,7 +467,8 @@ def main():
     print("帶入的年輪判斷:", material["voice"] or "無")
     note = write_note(material)
     note["content"] = fix_punct(note["content"]); note["title"] = fix_punct(note["title"])
-    errs = gate(note)
+    truncated = material.get("truncated", False)
+    errs = gate(note, truncated)
     hints = style_hints(note)
     spares = []  # 只有超長的稿子：重寫一直沒過或閘道掛掉時，拿來截短發出
     for _ in range(MAX_REWRITES):  # 每次都把當稿所有錯誤交給模型，英文只是建議，重寫後不再擋。
@@ -473,13 +483,13 @@ def main():
             print("::warning::重寫中斷:", repr(e)[:160])
             break
         note["content"] = fix_punct(note["content"]); note["title"] = fix_punct(note["title"])
-        errs = gate(note); hints = []
+        errs = gate(note, truncated); hints = []
     if errs:
         if only_too_long(note, errs):
             spares.append(note)
         for spare in sorted(spares, key=lambda n: len(n["content"])):
             trimmed = {**spare, "content": trim_middle_sentences(spare["content"])}
-            if not gate(trimmed):
+            if not gate(trimmed, truncated):
                 note, errs = trimmed, []
                 print("已截短")
                 break

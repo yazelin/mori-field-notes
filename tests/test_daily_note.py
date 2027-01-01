@@ -202,5 +202,45 @@ class CompanyNameTests(unittest.TestCase):
         self.assertEqual(daily_note.fix_punct("英伟达、昇腾、腾讯、华为"), "英偉達、昇騰、騰訊、華為")  # speak-tw-ok
 
 
+class TruncatedArticleTests(unittest.TestCase):
+    # 2026-12-31:原文 27,995 字元只餵前 14000,筆記寫成原文「截斷在 RoPE 之後」
+    COMPLAINT = "我的觀察：文章確實拆得夠白，但灰字太吃力，而且截斷在 RoPE 之後，連工具呼叫都沒碰到。"
+    ENDING = "我的判斷：這篇適合當作入門前哨，不過它只停在 12 個 token 的推演與未完的示意。"
+
+    def fetch(self, length):
+        page = ("<html><body><p>" + "a" * length + "</p></body></html>").encode()
+        story = {"id": 1, "type": "story", "title": "t", "url": "https://example.invalid/a"}
+        with patch.object(daily_note, "_get", side_effect=lambda u, timeout=20: page if u == story["url"] else b"[1]"), \
+             patch.object(daily_note, "_hn_item", return_value=story), \
+             contextlib.redirect_stdout(io.StringIO()):
+            return daily_note.fetch_hn(set(), only_id=1)
+
+    def test_long_article_is_cut_and_marked(self):
+        material = self.fetch(daily_note.ARTICLE_MAX_CHARS + 5000)
+        self.assertEqual(len(material["article"]), daily_note.ARTICLE_MAX_CHARS)
+        self.assertTrue(material["truncated"])
+        prompt = daily_note._prompt(material, "")
+        self.assertIn("只是原文的前段", prompt)
+        self.assertIn("不要評論原文寫到哪裡為止", prompt)
+
+    def test_short_article_is_not_marked(self):
+        material = self.fetch(2000)
+        self.assertFalse(material["truncated"])
+        self.assertNotIn("只是原文的前段", daily_note._prompt(material, ""))
+
+    def test_gate_rejects_complaints_about_the_cut_only_when_truncated(self):
+        for text in (self.COMPLAINT, self.ENDING):
+            note = {"tag": "#opinion", "title": "標題", "content": text + "這段補充交代背景。" * 15}
+            with patch.object(daily_note, "VOICE_LINES", []), patch.dict(os.environ, {"SPEAK_TW": ""}):
+                self.assertTrue(any("只給了前段" in e for e in daily_note.gate(note, truncated=True)), text)
+                self.assertEqual(daily_note.gate(note), [])
+
+    def test_gate_allows_truncation_as_a_topic(self):
+        note = {"tag": "#opinion", "title": "標題",
+                "content": "他們實測 context 截斷會讓 agent 忘記指令。" + "這段補充交代背景。" * 15}
+        with patch.object(daily_note, "VOICE_LINES", []), patch.dict(os.environ, {"SPEAK_TW": ""}):
+            self.assertEqual(daily_note.gate(note, truncated=True), [])
+
+
 if __name__ == "__main__":
     unittest.main()
