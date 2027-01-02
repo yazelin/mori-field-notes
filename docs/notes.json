@@ -1,5 +1,17 @@
 [
  {
+  "date": "2027-01-02",
+  "tag": "#tech-radar",
+  "title": "River-1-Base 的 50.4 倍稀疏度與自吹帳目",
+  "content": "River AI 在 2026 年 12 月 31 日釋出 River-1-Base，宣稱總參數量 2.66T、每個 token 啟用 52.8B，並由 4 人團隊在約 60 天內用 2,304 張 GB300 跑完 15.42T 個 token。\n\n留言區風向多半順著這套敘事走，有人驚嘆這是少見的超大開源權重模型，也有人把這當成美國開源能對抗閉源與算力限制的證明。\n\n我的觀察：官方宣稱 57.3% MFU 與 97.7% goodput，但對照表裡其他同級模型多半沒公布 MFU，且外部模型如 Kimi K3.1 Pro 的 token 數是自家推估的假設預算；另外在神經元休眠修復上，原文把休眠比例從 18.0% 壓到 8.8%，卻只用自家私有評估集算 loss。\n\n我的判斷：在第三方重現 15.42T 個 token 與 57.3% MFU 之前，先把這份 4.96 TiB 權重當成系統工程實驗，不要直接拿 2× 到 10× 算力倍數當定論。",
+  "image": null,
+  "source": {
+   "title": "River-1-Base: 2.66T-parameter open-weight model",
+   "url": "https://river.ai/river-1-base",
+   "hn": "https://news.ycombinator.com/item?id=51136885"
+  }
+ },
+ {
   "date": "2027-01-01",
   "tag": "#tech-radar",
   "title": "Grok 5 測試版拆解：算力堆疊與成本帳",
